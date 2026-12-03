@@ -1,0 +1,18 @@
+name = "ijmsh-journal"
+compatibility_date = "2026-12-03"
+pages_build_output_dir = "out"
+
+[vars]
+ENVIRONMENT = "production"
+SITE_URL = "https://ijmsh.org"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ijmsh-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "PDF_BUCKET"
+bucket_name = "ijmsh-pdfs"
+preview_bucket_name = "ijmsh-pdfs-preview"
