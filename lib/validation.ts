@@ -35,10 +35,10 @@ export const articleSubmissionSchema = z.object({
     .email("Please enter a valid email address")
     .max(160, "Email is too long"),
   issueSlug: z.enum(ISSUE_SLUGS, {
-    errorMap: () => ({ message: "Please select a target volume and issue" }),
+    message: "Please select a target volume and issue",
   }),
   category: z.enum(ARTICLE_CATEGORIES, {
-    errorMap: () => ({ message: "Please select a category" }),
+    message: "Please select a category",
   }),
   discipline: z
     .string()
@@ -46,7 +46,7 @@ export const articleSubmissionSchema = z.object({
     .min(2, "Discipline is required (e.g., Economics, History, Physics)")
     .max(80, "Discipline must be 80 characters or fewer"),
   language: z.enum(ARTICLE_LANGUAGES, {
-    errorMap: () => ({ message: "Please select a language" }),
+    message: "Please select a language",
   }),
   abstract: z
     .string()
@@ -59,9 +59,7 @@ export const articleSubmissionSchema = z.object({
     .optional()
     .default([]),
   copyrightConfirmed: z.literal(true, {
-    errorMap: () => ({
-      message: "You must confirm originality and permission to publish this manuscript",
-    }),
+    message: "You must confirm originality and permission to publish this manuscript",
   }),
 });
 
