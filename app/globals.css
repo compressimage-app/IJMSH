@@ -43,10 +43,10 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-source-serif), Georgia, "Noto Serif Devanagari", serif;
-  --font-display: var(--font-playfair), var(--font-source-serif), Georgia, serif;
-  --font-devanagari: var(--font-devanagari), "Noto Sans Devanagari", Mangal, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Source Serif 4", Georgia, "Noto Serif Devanagari", serif;
+  --font-display: "Playfair Display", "Source Serif 4", Georgia, serif;
+  --font-devanagari: "Noto Sans Devanagari", Mangal, sans-serif;
 }
 
 * {
@@ -69,7 +69,7 @@ body {
   overflow-x: clip;
   background-color: var(--bg);
   color: var(--ink);
-  font-family: var(--font-source-serif), Georgia, "Noto Serif Devanagari", serif;
+  font-family: "Source Serif 4", Georgia, "Noto Serif Devanagari", serif;
   line-height: 1.7;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -79,13 +79,13 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-playfair), var(--font-source-serif), Georgia, serif;
+  font-family: "Playfair Display", "Source Serif 4", Georgia, serif;
   color: var(--navy);
   line-height: 1.22;
 }
 
 [lang="hi"] {
-  font-family: var(--font-devanagari), "Noto Sans Devanagari", Mangal, sans-serif;
+  font-family: "Noto Sans Devanagari", Mangal, sans-serif;
   line-height: 1.9;
 }
 
@@ -136,7 +136,7 @@ h4 {
   width: 100%;
   min-width: 480px;
   border-collapse: collapse;
-  font-family: var(--font-inter), var(--font-devanagari), sans-serif;
+  font-family: "Inter", "Noto Sans Devanagari", sans-serif;
   font-size: 0.875rem;
   line-height: 1.5;
 }
