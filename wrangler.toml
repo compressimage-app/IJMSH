@@ -9,7 +9,7 @@ SITE_URL = "https://ijmsh.org"
 [[d1_databases]]
 binding = "DB"
 database_name = "ijmsh-db"
-database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+database_id = "c0f7fa64-78be-4ecf-b869-7ff299fdb9d4"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
