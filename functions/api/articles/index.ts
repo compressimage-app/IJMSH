@@ -17,6 +17,7 @@ import {
   verifyTurnstileToken,
   type Env,
 } from "../../_lib/helpers";
+import { deletePdfFromD1, savePdfToD1 } from "../../_lib/pdf-storage";
 
 interface SubmittedArticleRow {
   id: string;
@@ -243,25 +244,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   const id = crypto.randomUUID();
-  const r2Key = `articles/${id}.pdf`;
+  const storageKey = `d1:${id}`;
   const safeFilename = sanitizePdfFilename(file.name);
   const createdAt = new Date().toISOString();
-
-  try {
-    await env.PDF_BUCKET.put(r2Key, buffer, {
-      httpMetadata: {
-        contentType: "application/pdf",
-      },
-      customMetadata: {
-        id,
-        issueSlug: issueEntry.slug,
-        originalFilename: safeFilename,
-      },
-    });
-  } catch (err) {
-    console.error("R2 put error:", err);
-    return errorResponse("STORAGE_ERROR", "Unable to store the uploaded manuscript PDF.", 500);
-  }
 
   try {
     const data = parsedMeta.data;
@@ -289,16 +274,22 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         data.language,
         data.abstract,
         JSON.stringify(data.keywords),
-        r2Key,
+        storageKey,
         safeFilename,
         file.size,
         createdAt
       )
       .run();
+
+    await savePdfToD1(env.DB, id, bytes);
   } catch (err) {
-    console.error("D1 insert error:", err);
-    await env.PDF_BUCKET.delete(r2Key).catch(() => {});
-    return errorResponse("DB_ERROR", "Unable to save article submission metadata.", 500);
+    console.error("D1 article storage error:", err);
+    await deletePdfFromD1(env.DB, id).catch(() => {});
+    await env.DB.prepare("DELETE FROM submitted_articles WHERE id = ?")
+      .bind(id)
+      .run()
+      .catch(() => {});
+    return errorResponse("STORAGE_ERROR", "Unable to store the uploaded manuscript PDF.", 500);
   }
 
   return jsonResponse({ ok: true, id, issueSlug: issueEntry.slug }, 201);

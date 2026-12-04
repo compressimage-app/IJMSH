@@ -6,10 +6,10 @@ import {
   requireAdmin,
   type Env,
 } from "../../../_lib/helpers";
+import { deletePdfFromD1 } from "../../../_lib/pdf-storage";
 
 interface AdminRowRef {
   id: string;
-  r2_key: string;
   status: string;
 }
 
@@ -85,7 +85,7 @@ export const onRequestDelete: PagesFunction<Env> = async ({ params, request, env
   if (!id) return errorResponse("INVALID_ID", "Missing article ID.", 400);
 
   const existing = await env.DB.prepare(
-    "SELECT id, r2_key, status FROM submitted_articles WHERE id = ?"
+    "SELECT id, status FROM submitted_articles WHERE id = ?"
   )
     .bind(id)
     .first<AdminRowRef>();
@@ -94,7 +94,7 @@ export const onRequestDelete: PagesFunction<Env> = async ({ params, request, env
     return errorResponse("NOT_FOUND", "Submitted article not found.", 404);
   }
 
-  await env.PDF_BUCKET.delete(existing.r2_key);
+  await deletePdfFromD1(env.DB, id);
   await env.DB.prepare("DELETE FROM submitted_articles WHERE id = ?").bind(id).run();
 
   return jsonResponse({ ok: true, id, deleted: true });

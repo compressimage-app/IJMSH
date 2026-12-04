@@ -17,8 +17,3 @@ binding = "DB"
 database_name = "ijmsh-db"
 database_id = "c0f7fa64-78be-4ecf-b869-7ff299fdb9d4"
 migrations_dir = "migrations"
-
-[[r2_buckets]]
-binding = "PDF_BUCKET"
-bucket_name = "ijmsh-pdfs"
-preview_bucket_name = "ijmsh-pdfs-preview"

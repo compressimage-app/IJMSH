@@ -1,10 +1,11 @@
 import { sanitizePdfFilename } from "../../../../lib/validation";
 import { errorResponse, type Env } from "../../../_lib/helpers";
+import { openPdfStreamFromD1 } from "../../../_lib/pdf-storage";
 
 interface ArticleDownloadRow {
   id: string;
-  r2_key: string;
   original_filename: string;
+  size_bytes: number;
   status: string;
 }
 
@@ -15,7 +16,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, request, env, w
   }
 
   const row = await env.DB.prepare(
-    "SELECT id, r2_key, original_filename, status FROM submitted_articles WHERE id = ? AND status = 'approved'"
+    "SELECT id, original_filename, size_bytes, status FROM submitted_articles WHERE id = ? AND status = 'approved'"
   )
     .bind(id)
     .first<ArticleDownloadRow>();
@@ -24,9 +25,9 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, request, env, w
     return errorResponse("NOT_FOUND", "Approved article PDF not found.", 404);
   }
 
-  const object = await env.PDF_BUCKET.get(row.r2_key);
-  if (!object) {
-    return errorResponse("FILE_MISSING", "PDF object not found in storage.", 404);
+  const stream = await openPdfStreamFromD1(env.DB, row.id);
+  if (!stream) {
+    return errorResponse("FILE_MISSING", "PDF data not found in database.", 404);
   }
 
   const url = new URL(request.url);
@@ -48,11 +49,11 @@ export const onRequestGet: PagesFunction<Env> = async ({ params, request, env, w
   headers.set("Content-Disposition", `${dispositionType}; filename="${safeName}"`);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("Cache-Control", "public, max-age=3600");
-  if (typeof object.size === "number") {
-    headers.set("Content-Length", String(object.size));
+  if (typeof row.size_bytes === "number") {
+    headers.set("Content-Length", String(row.size_bytes));
   }
 
-  return new Response(object.body, {
+  return new Response(stream, {
     status: 200,
     headers,
   });
