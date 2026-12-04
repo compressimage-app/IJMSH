@@ -75,7 +75,7 @@ npx wrangler r2 bucket create ijmsh-pdfs-preview
 ```bash
 npx wrangler d1 create ijmsh-db
 ```
-Copy the printed `database_id` into `wrangler.toml` under `[[d1_databases]]` (`database_id = "..."`), then apply the schema migration:
+Copy the printed `database_id` into `wrangler.jsonc` under `d1_databases` (`"database_id": "..."`), then apply the schema migration:
 ```bash
 npx wrangler d1 migrations apply ijmsh-db --remote
 ```
@@ -88,7 +88,7 @@ npx wrangler d1 migrations apply ijmsh-db --remote
    - `NODE_VERSION=20`
 
 ### Step 4: Set Encrypted Secrets
-Never commit secrets to Git or `wrangler.toml`:
+Never commit secrets to Git or `wrangler.jsonc`:
 ```bash
 npx wrangler pages secret put TURNSTILE_SECRET --project-name ijmsh-journal
 npx wrangler pages secret put ADMIN_USERNAME --project-name ijmsh-journal
