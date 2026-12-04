@@ -46,8 +46,8 @@ npm run build
 # IP_HASH_SALT=local-dev-salt
 # ENVIRONMENT=development
 
-# Start Cloudflare Pages dev server with local D1 and R2 bindings
-npx wrangler pages dev out
+# Start Cloudflare Workers dev server with static assets, local D1, and R2 bindings
+npx wrangler dev
 ```
 
 ---
@@ -63,7 +63,7 @@ npm run test:e2e # Playwright submit-article smoke test (mocked /api/articles)
 
 ---
 
-## Cloudflare Pages Deployment Guide
+## Cloudflare Workers Deployment Guide
 
 ### Step 1: Create R2 Bucket
 ```bash
@@ -75,33 +75,32 @@ npx wrangler r2 bucket create ijmsh-pdfs-preview
 ```bash
 npx wrangler d1 create ijmsh-db
 ```
-Copy the printed `database_id` into `wrangler.jsonc` under `d1_databases` (`"database_id": "..."`), then apply the schema migration:
+Copy the printed `database_id` into `wrangler.toml` under `[[d1_databases]]` (`database_id = "..."`), then apply the schema migration:
 ```bash
 npx wrangler d1 migrations apply ijmsh-db --remote
 ```
 
 ### Step 3: Add Cloudflare Turnstile Keys & Environment Variables
-1. In Cloudflare Dashboard → **Turnstile** → **Add widget**, add your domain (e.g., `ijmsh.org` and `*.pages.dev`).
-2. Set build/environment variables in Cloudflare Pages:
+1. In Cloudflare Dashboard → **Turnstile** → **Add widget**, add your domain (e.g., `ijmsh.org` and `*.workers.dev`).
+2. Set build/environment variables in Cloudflare Workers:
    - `NEXT_PUBLIC_TURNSTILE_SITE_KEY=<your-site-key>`
    - `NEXT_PUBLIC_SITE_URL=https://ijmsh.org`
    - `NODE_VERSION=20`
 
 ### Step 4: Set Encrypted Secrets
-Never commit secrets to Git or `wrangler.jsonc`:
+Never commit secrets to Git or `wrangler.toml`:
 ```bash
-npx wrangler pages secret put TURNSTILE_SECRET --project-name ijmsh-journal
-npx wrangler pages secret put ADMIN_USERNAME --project-name ijmsh-journal
-npx wrangler pages secret put ADMIN_PASSWORD --project-name ijmsh-journal
-npx wrangler pages secret put ADMIN_SESSION_SECRET --project-name ijmsh-journal
-npx wrangler pages secret put IP_HASH_SALT --project-name ijmsh-journal
+npx wrangler secret put TURNSTILE_SECRET
+npx wrangler secret put ADMIN_USERNAME
+npx wrangler secret put ADMIN_PASSWORD
+npx wrangler secret put ADMIN_SESSION_SECRET
+npx wrangler secret put IP_HASH_SALT
 ```
 
-### Step 5: Connect GitHub Repository & Build Settings
-- **Framework preset:** Next.js (Static HTML Export)
+### Step 5: Connect GitHub Repository & Build Settings (Workers Builds)
 - **Build command:** `npm run build`
-- **Build output directory:** `out`
-- Confirm **D1 (`DB`)** and **R2 (`PDF_BUCKET`)** bindings under **Settings → Functions → Bindings**.
+- **Deploy command:** `npx wrangler deploy`
+- Confirm **D1 (`DB`)**, **R2 (`PDF_BUCKET`)**, and **Assets (`ASSETS`)** bindings in **wrangler.toml** / Worker Settings.
 
 ### Security Upgrade Recommendation for `/admin/`
 For production, place **Cloudflare Access** in front of `/admin/*` and `/api/admin/*` in addition to the Bearer `ADMIN_TOKEN`.

@@ -12,6 +12,7 @@
   },
   "include": [
     "./**/*.ts",
+    "../src/**/*.ts",
     "../lib/validation.ts",
     "../lib/types.ts",
     "../lib/issues-catalog.ts"
