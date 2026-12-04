@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ISSUE_SLUGS } from "@/lib/issues-catalog";
+import { ISSUE_SLUGS } from "./issues-catalog";
 
 export const ARTICLE_CATEGORIES = ["Science", "Humanities", "Multidisciplinary"] as const;
 

@@ -1,5 +1,5 @@
-import { sanitizePdfFilename } from "../../../../lib/validation";
-import { errorResponse, requireAdmin, type Env } from "../../../_lib/helpers";
+import { sanitizePdfFilename } from "../../../../../lib/validation";
+import { errorResponse, requireAdmin, type Env } from "../../../../_lib/helpers";
 
 export const onRequestGet: PagesFunction<Env> = async ({ params, request, env }) => {
   const authError = await requireAdmin(request, env);

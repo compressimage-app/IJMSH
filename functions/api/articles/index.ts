@@ -215,8 +215,8 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     return errorResponse("INVALID_ISSUE", "Selected issue volume does not exist.", 400);
   }
 
-  const file = formData.get("file");
-  if (!(file instanceof File)) {
+  const file: unknown = formData.get("file");
+  if (!file || typeof file !== "object" || !(file instanceof File)) {
     return errorResponse("MISSING_FILE", "Please attach a PDF manuscript file.", 400);
   }
 

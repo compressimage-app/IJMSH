@@ -75,11 +75,12 @@ export function enforceSameOrigin(request: Request, env: Env): Response | null {
 export async function constantTimeTokenEqual(a: string, b: string): Promise<boolean> {
   if (!a || !b) return false;
   const encoder = new TextEncoder();
-  const key = await crypto.subtle.generateKey(
+  const generated = await crypto.subtle.generateKey(
     { name: "HMAC", hash: "SHA-256" },
     false,
     ["sign"]
   );
+  const key = "privateKey" in generated ? generated.privateKey : generated;
   const sigA = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(a)));
   const sigB = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(b)));
 
