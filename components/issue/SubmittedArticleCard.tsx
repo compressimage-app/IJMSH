@@ -99,7 +99,7 @@ export function SubmittedArticleCard({
             <span>Preview PDF</span>
           </Button>
           <Button asChild variant="primary" size="sm">
-            <a href={downloadUrl} download>
+            <a href={downloadUrl} download={article.original_filename}>
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Download PDF</span>
             </a>

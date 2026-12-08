@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Calendar, FilePlus2, FileText, Users } from "lucide-react";
+import { ArrowRight, BookOpen, Calendar, Download, FilePlus2, FileText, Users } from "lucide-react";
 import { ISSUE_CATALOG } from "@/lib/issues-catalog";
 import type { PublicSubmittedArticle } from "@/lib/types";
 import { fetchApprovedArticles } from "@/lib/api-client";
@@ -90,18 +90,31 @@ export function ArchiveVolumeList({ staticCountVol1 }: { staticCountVol1: number
                 <p className="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--gold-text)]">
                   Recently Approved Articles in This Volume
                 </p>
-                <ul className="mt-2 space-y-1.5 font-sans text-sm">
+                <ul className="mt-2 space-y-2 font-sans text-sm">
                   {uploaded.slice(0, 4).map((art) => (
-                    <li key={art.id} className="text-[var(--ink)]">
-                      <Link
-                        href={`/issues/${issue.slug}/`}
-                        className="font-medium text-[var(--navy)] hover:underline"
+                    <li
+                      key={art.id}
+                      className="flex flex-wrap items-center justify-between gap-2 text-[var(--ink)]"
+                    >
+                      <div className="min-w-0">
+                        <Link
+                          href={`/issues/${issue.slug}/`}
+                          className="font-medium text-[var(--navy)] hover:underline"
+                        >
+                          {art.title}
+                        </Link>{" "}
+                        <span className="text-xs text-[var(--muted)]">
+                          — {art.authors.join(", ")} ({art.category})
+                        </span>
+                      </div>
+                      <a
+                        href={`/api/articles/${encodeURIComponent(art.id)}/pdf?download=1`}
+                        download={art.original_filename}
+                        className="inline-flex shrink-0 items-center gap-1 rounded border border-[var(--line)] bg-[var(--surface)] px-2.5 py-1 text-xs font-semibold text-[var(--navy)] hover:border-[var(--navy)]"
                       >
-                        {art.title}
-                      </Link>{" "}
-                      <span className="text-xs text-[var(--muted)]">
-                        — {art.authors.join(", ")} ({art.category})
-                      </span>
+                        <Download className="h-3 w-3" aria-hidden="true" />
+                        <span>Download PDF</span>
+                      </a>
                     </li>
                   ))}
                 </ul>

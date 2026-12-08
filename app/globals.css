@@ -165,24 +165,41 @@ h4 {
   font-weight: 600;
 }
 
-/* Print stylesheet for full articles */
+/* Print / Save-as-PDF stylesheet for full articles */
 @media print {
-  header,
-  footer,
-  nav,
   .no-print {
     display: none !important;
   }
 
   body {
+    display: block !important;
     background: #ffffff !important;
     color: #000000 !important;
     font-size: 11pt !important;
-    line-height: 1.5 !important;
+    line-height: 1.55 !important;
+  }
+
+  article header {
+    display: block !important;
+    border-color: #b8860b !important;
   }
 
   .article-prose {
     max-width: 100% !important;
+    color: #000000 !important;
+  }
+
+  .article-prose h2,
+  .article-prose h3,
+  .article-prose h4,
+  article h1 {
+    color: #11193d !important;
+    break-after: avoid;
+  }
+
+  .article-prose .table-scroll {
+    overflow: visible !important;
+    border-color: #cccccc !important;
   }
 
   a {

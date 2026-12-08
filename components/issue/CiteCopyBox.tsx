@@ -1,10 +1,17 @@
 "use client";
 
 import * as React from "react";
-import { Check, Copy, Printer } from "lucide-react";
+import { Check, Copy, Download } from "lucide-react";
 import { useToast } from "@/components/ui/ToastProvider";
+import { triggerArticlePdfPrint } from "@/components/issue/ArticlePdfButton";
 
-export function CiteCopyBox({ citation }: { citation: string }) {
+export function CiteCopyBox({
+  citation,
+  pdfFilename,
+}: {
+  citation: string;
+  pdfFilename?: string;
+}) {
   const [copied, setCopied] = React.useState(false);
   const { toast } = useToast();
 
@@ -40,11 +47,11 @@ export function CiteCopyBox({ citation }: { citation: string }) {
           </button>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => triggerArticlePdfPrint(pdfFilename)}
             className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[var(--line)] bg-[var(--bg)] px-3 py-1.5 font-sans text-xs font-semibold text-[var(--navy)] hover:border-[var(--navy)] cursor-pointer"
           >
-            <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Print article</span>
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>PDF</span>
           </button>
         </div>
       </div>

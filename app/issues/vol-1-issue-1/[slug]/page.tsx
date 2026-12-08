@@ -7,6 +7,10 @@ import { formatApaCitation, processArticleHtml } from "@/lib/article-utils";
 import { SITE_CONFIG } from "@/lib/site";
 import { Badge } from "@/components/ui/card";
 import { CiteCopyBox } from "@/components/issue/CiteCopyBox";
+import {
+  ArticlePdfButton,
+  buildArticlePdfFilename,
+} from "@/components/issue/ArticlePdfButton";
 
 export function generateStaticParams() {
   const { articles } = getVol1Issue1();
@@ -134,6 +138,16 @@ export default async function ArticlePage({
         </ol>
       </nav>
 
+      {/* Print-only Journal Masthead */}
+      <div className="hidden print:block mb-5 border-b border-[var(--line)] pb-3 font-sans text-xs text-[var(--muted)]">
+        <p className="font-bold uppercase tracking-wider text-[var(--navy)]">
+          {SITE_CONFIG.name} ({SITE_CONFIG.shortName})
+        </p>
+        <p>
+          {meta.title} · Article No. {article.number} · pp. {article.pages} · {canonicalUrl}
+        </p>
+      </div>
+
       {/* Article Header */}
       <header className="border-b-2 border-[var(--gold)] pb-7">
         <div className="flex flex-wrap items-center gap-2 font-sans text-xs">
@@ -171,6 +185,19 @@ export default async function ArticlePage({
               <strong className="text-[var(--ink)]">Supervisor:</strong> {article.supervisor}
             </p>
           )}
+        </div>
+
+        <div className="no-print mt-5 flex flex-wrap items-center gap-3">
+          <ArticlePdfButton
+            articleNumber={article.number}
+            slug={article.slug}
+            autoPrint
+            label="PDF"
+            variant="primary"
+          />
+          <span className="font-sans text-xs text-[var(--muted)]">
+            Save a formatted PDF copy for offline reading
+          </span>
         </div>
       </header>
 
@@ -259,7 +286,10 @@ export default async function ArticlePage({
           </section>
 
           {/* How to cite */}
-          <CiteCopyBox citation={citation} />
+          <CiteCopyBox
+            citation={citation}
+            pdfFilename={buildArticlePdfFilename(article.number, article.slug)}
+          />
 
           {/* Full Paper Body */}
           <section

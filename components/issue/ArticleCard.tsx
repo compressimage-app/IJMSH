@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, ChevronUp, Languages } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp, Download, Languages } from "lucide-react";
 import type { Article } from "@/lib/types";
 import { Card, Badge } from "@/components/ui/card";
 
@@ -131,13 +131,24 @@ export function ArticleCard({
           <span className="font-sans text-xs text-[var(--muted)]">{article.type}</span>
         </div>
 
-        <Link
-          href={href}
-          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-2.5 font-sans text-xs font-semibold text-[var(--navy)] hover:bg-[var(--chip)]"
-        >
-          <span>Read full article</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href={`${href}?pdf=1`}
+            aria-label={`Download PDF of ${article.title}`}
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-[var(--navy)]/25 bg-[var(--bg)] px-3 font-sans text-xs font-semibold text-[var(--navy)] transition-colors hover:border-[var(--navy)] hover:bg-[var(--chip)]"
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>PDF</span>
+          </Link>
+
+          <Link
+            href={href}
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg px-2.5 font-sans text-xs font-semibold text-[var(--navy)] hover:bg-[var(--chip)]"
+          >
+            <span>Read full article</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </Card>
   );
