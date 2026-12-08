@@ -39,3 +39,8 @@ export function formatApaCitation(article: Article): string {
   const authors = article.authors.join(", ");
   return `${authors} (2026). ${article.title}. Indian Journal of Multidisciplinary Science & Humanities, 1(1), ${article.pages}.`;
 }
+
+export function buildArticlePdfFilename(articleNumber: number, slug: string): string {
+  const safeSlug = slug.replace(/[^a-zA-Z0-9-]+/g, "-").slice(0, 60);
+  return `IJMSH-Vol1-Issue1-No-${articleNumber}-${safeSlug}`;
+}

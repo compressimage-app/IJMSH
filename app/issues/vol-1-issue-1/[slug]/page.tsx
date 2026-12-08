@@ -3,14 +3,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, BookOpen, List } from "lucide-react";
 import { getArticleBySlug, getVol1Issue1 } from "@/lib/content";
-import { formatApaCitation, processArticleHtml } from "@/lib/article-utils";
+import {
+  buildArticlePdfFilename,
+  formatApaCitation,
+  processArticleHtml,
+} from "@/lib/article-utils";
 import { SITE_CONFIG } from "@/lib/site";
 import { Badge } from "@/components/ui/card";
 import { CiteCopyBox } from "@/components/issue/CiteCopyBox";
-import {
-  ArticlePdfButton,
-  buildArticlePdfFilename,
-} from "@/components/issue/ArticlePdfButton";
+import { ArticlePdfButton } from "@/components/issue/ArticlePdfButton";
 
 export function generateStaticParams() {
   const { articles } = getVol1Issue1();

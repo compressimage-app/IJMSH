@@ -2,12 +2,8 @@
 
 import * as React from "react";
 import { Download } from "lucide-react";
+import { buildArticlePdfFilename } from "@/lib/article-utils";
 import { Button } from "@/components/ui/button";
-
-export function buildArticlePdfFilename(articleNumber: number, slug: string): string {
-  const safeSlug = slug.replace(/[^a-zA-Z0-9-]+/g, "-").slice(0, 60);
-  return `IJMSH-Vol1-Issue1-No-${articleNumber}-${safeSlug}`;
-}
 
 export function triggerArticlePdfPrint(suggestedFilename?: string): void {
   const previousTitle = document.title;
