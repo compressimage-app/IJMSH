@@ -189,7 +189,7 @@ export function SiteFooter() {
           <div className="space-y-1">
             <p>
               © {SITE_CONFIG.foundedYear} {SITE_CONFIG.shortName} · ISSN: {SITE_CONFIG.issnNote} ·
-              Vol. 1, Issue 1, August 2026
+              Vol. 1, Issue 1, November 2026
             </p>
             <p>
               Authors retain copyright and publish under a{" "}

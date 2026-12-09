@@ -24,7 +24,7 @@ export default function AuthorsIndexPage() {
           Alphabetical Authors Index
         </h1>
         <p className="mt-2 max-w-2xl text-base text-[var(--muted)]">
-          All {entries.length} authors featured in Volume 1, Issue 1 (August 2026) with links to
+          All {entries.length} authors featured in Volume 1, Issue 1 (November 2026) with links to
           their published articles.
         </p>
       </div>

@@ -74,7 +74,7 @@ export function Hero3D() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--gold)]/45 bg-[var(--gold)]/10 px-3.5 py-1 font-sans text-xs font-semibold text-[var(--gold-text)]">
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Volume 1, Issue 1 · August 2026 Now Open</span>
+              <span>Volume 1, Issue 1 · November 2026 Now Open</span>
             </div>
 
             <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[var(--navy)] sm:text-4xl lg:text-5xl">
@@ -187,7 +187,7 @@ export function Hero3D() {
                         IJMSH · Bhopal
                       </p>
                       <p className="font-sans text-[11px] text-white/75">
-                        Volume 1 · Issue 1 · Aug 2026
+                        Volume 1 · Issue 1 · Nov 2026
                       </p>
                     </div>
                   </div>
@@ -201,7 +201,7 @@ export function Hero3D() {
                     Inaugural Multidisciplinary Research Edition
                   </p>
                   <p className="font-sans text-xs leading-relaxed text-white/80">
-                    18 peer-reviewed papers spanning Economics, History, Defence Studies, Sports
+                    15 peer-reviewed papers spanning Economics, History, Defence Studies, Sports
                     Science, and Education (pp. 1–102).
                   </p>
                 </div>

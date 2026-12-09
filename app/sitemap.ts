@@ -7,7 +7,7 @@ export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.url.replace(/\/$/, "");
-  const lastModified = new Date("2026-08-01");
+  const lastModified = new Date("2026-11-01");
   const { articles } = getVol1Issue1();
 
   const staticRoutes = [

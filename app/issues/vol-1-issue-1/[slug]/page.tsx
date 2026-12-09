@@ -42,13 +42,13 @@ export async function generateMetadata({
       title: article.title,
       description: article.abstract.slice(0, 200),
       url: fullUrl,
-      publishedTime: "2026-08-01",
+      publishedTime: "2026-11-01",
       authors: article.authors,
     },
     other: {
       citation_title: article.title,
       citation_author: article.authors,
-      citation_publication_date: "2026/08/01",
+      citation_publication_date: "2026/11/01",
       citation_journal_title: SITE_CONFIG.name,
       citation_journal_abbrev: SITE_CONFIG.shortName,
       citation_volume: "1",
@@ -93,12 +93,12 @@ export default async function ArticlePage({
         name: article.affiliation,
       },
     })),
-    datePublished: "2026-08-01",
+    datePublished: "2026-11-01",
     inLanguage: article.language === "Hindi" ? "hi" : "en",
     isPartOf: {
       "@type": "PublicationIssue",
       issueNumber: "1",
-      datePublished: "2026-08-01",
+      datePublished: "2026-11-01",
       isPartOf: {
         "@type": "PublicationVolume",
         volumeNumber: "1",
@@ -240,7 +240,7 @@ export default async function ArticlePage({
                 className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-[var(--navy)] hover:underline"
               >
                 <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>All 18 articles</span>
+                <span>All {articles.length} articles</span>
               </Link>
             </div>
           </div>
