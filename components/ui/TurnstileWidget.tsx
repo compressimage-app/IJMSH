@@ -70,12 +70,7 @@ export function TurnstileWidget({ onVerify, onExpire, resetTrigger = 0 }: Turnst
   }, [resetTrigger]);
 
   if (!siteKey) {
-    return (
-      <div className="rounded-lg border border-dashed border-[var(--line)] bg-[var(--surface-elevated)] px-3.5 py-2.5 font-sans text-xs text-[var(--muted)]">
-        Turnstile spam verification activates automatically once{" "}
-        <code className="font-mono">NEXT_PUBLIC_TURNSTILE_SITE_KEY</code> is configured.
-      </div>
-    );
+    return null;
   }
 
   return (

@@ -69,7 +69,14 @@ export default function ContactPage() {
         <Card className="p-6 sm:p-8">
           <h2 className="font-display text-2xl font-bold text-[var(--navy)]">Send a Message</h2>
           <p className="mt-1 mb-6 font-sans text-sm text-[var(--muted)]">
-            Your message is delivered directly to our editorial team via Cloudflare Pages.
+            Send your enquiry directly to our editorial office at{" "}
+            <a
+              href={`mailto:${SITE_CONFIG.email}`}
+              className="font-medium text-[var(--navy)] hover:underline"
+            >
+              {SITE_CONFIG.email}
+            </a>
+            .
           </p>
           <ContactForm />
         </Card>

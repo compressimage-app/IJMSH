@@ -127,8 +127,8 @@ export function SiteHeader() {
                   className="fixed inset-y-0 right-0 z-50 flex w-[min(86vw,340px)] flex-col border-l border-[#D4A024]/50 bg-[#11193D] p-5 text-white shadow-2xl focus:outline-none md:hidden"
                 >
                   <div className="flex items-center justify-between border-b border-white/15 pb-3">
-                    <DialogPrimitive.Title className="font-sans text-base font-bold text-[#F0C765]">
-                      IJMSH Navigation
+                    <DialogPrimitive.Title className="font-sans text-base font-bold text-[#FCE8B2] dark:text-[#F0C765]">
+                      IJMSH
                     </DialogPrimitive.Title>
                     <DialogPrimitive.Description className="sr-only">
                       Site navigation links

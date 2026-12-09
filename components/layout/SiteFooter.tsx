@@ -31,7 +31,7 @@ export function SiteFooter() {
 
           {/* Col 2: Journal */}
           <div>
-            <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-[#E0B24A]">
+            <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-[#FCE8B2] dark:text-[#E0B24A]">
               Journal
             </h3>
             <ul className="mt-4 space-y-3 font-sans text-sm">
@@ -88,7 +88,7 @@ export function SiteFooter() {
 
           {/* Col 3: Authors & Resources */}
           <div>
-            <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-[#E0B24A]">
+            <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-[#FCE8B2] dark:text-[#E0B24A]">
               Authors &amp; Resources
             </h3>
             <ul className="mt-4 space-y-3 font-sans text-sm">
@@ -129,7 +129,7 @@ export function SiteFooter() {
 
           {/* Col 4: Contact */}
           <div>
-            <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-[#E0B24A]">
+            <h3 className="font-sans text-sm font-semibold uppercase tracking-wider text-[#FCE8B2] dark:text-[#E0B24A]">
               Contact
             </h3>
             <ul className="mt-4 space-y-3 font-sans text-sm text-[#D0D7EC]">

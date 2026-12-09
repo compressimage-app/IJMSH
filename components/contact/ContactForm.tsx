@@ -3,17 +3,26 @@
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2, Loader2, Send } from "lucide-react";
+import { CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { contactFormSchema, type ContactFormValues } from "@/lib/validation";
+import { SITE_CONFIG } from "@/lib/site";
 import { Button } from "@/components/ui/button";
 import { TurnstileWidget } from "@/components/ui/TurnstileWidget";
 import { useToast } from "@/components/ui/ToastProvider";
+
+function buildMailtoHref(values: ContactFormValues): string {
+  const subject = encodeURIComponent(`[IJMSH Contact] ${values.subject}`);
+  const body = encodeURIComponent(
+    `Name: ${values.name}\nEmail: ${values.email}\n\n${values.message}`
+  );
+  return `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+}
 
 export function ContactForm() {
   const { toast } = useToast();
   const [turnstileToken, setTurnstileToken] = React.useState("");
   const [resetTurnstile, setResetTurnstile] = React.useState(0);
-  const [submitted, setSubmitted] = React.useState(false);
+  const [mailtoHref, setMailtoHref] = React.useState<string | null>(null);
 
   const {
     register,
@@ -31,58 +40,48 @@ export function ContactForm() {
   });
 
   const onSubmit = async (values: ContactFormValues) => {
-    if (!turnstileToken) {
-      toast("Please complete the verification challenge before sending.", "error");
-      return;
-    }
+    const directMailHref = buildMailtoHref(values);
 
+    // Also persist to /api/contact when Worker/D1 is available
     try {
-      const response = await fetch("/api/contact", {
+      await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, turnstileToken }),
+        body: JSON.stringify({ ...values, turnstileToken: turnstileToken || "direct-email" }),
       });
-
-      const data = (await response.json().catch(() => null)) as {
-        ok?: boolean;
-        error?: { message?: string };
-      } | null;
-
-      if (!response.ok || !data?.ok) {
-        throw new Error(data?.error?.message || "Unable to send your message right now.");
-      }
-
-      setSubmitted(true);
-      reset();
-      setResetTurnstile((n) => n + 1);
-      toast("Message sent to the editorial office.", "success");
-    } catch (err) {
-      toast(
-        err instanceof Error ? err.message : "Failed to send message. Please email us directly.",
-        "error"
-      );
-      setResetTurnstile((n) => n + 1);
+    } catch {
+      // Direct email compose still proceeds below
     }
+
+    setMailtoHref(directMailHref);
+    reset();
+    setResetTurnstile((n) => n + 1);
+    toast(`Opening your email app to send to ${SITE_CONFIG.email}.`, "success");
+    window.location.href = directMailHref;
   };
 
-  if (submitted) {
+  if (mailtoHref) {
     return (
       <div className="rounded-xl border border-emerald-600/30 bg-emerald-50/50 p-6 text-center dark:bg-emerald-950/20">
         <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600 dark:text-emerald-400" />
         <h3 className="mt-3 font-display text-xl font-bold text-[var(--navy)]">
-          Thank you for your message
+          Ready to send to {SITE_CONFIG.email}
         </h3>
         <p className="mt-2 font-sans text-sm text-[var(--muted)]">
-          We have received your enquiry and will respond as soon as possible.
+          Your email client should open automatically with your message pre-filled. If it did not
+          open, use the button below.
         </p>
-        <Button
-          type="button"
-          variant="outline"
-          className="mt-5"
-          onClick={() => setSubmitted(false)}
-        >
-          Send another message
-        </Button>
+        <div className="mt-5 flex flex-wrap justify-center gap-3">
+          <Button asChild variant="primary">
+            <a href={mailtoHref}>
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>Email {SITE_CONFIG.email}</span>
+            </a>
+          </Button>
+          <Button type="button" variant="outline" onClick={() => setMailtoHref(null)}>
+            Send another message
+          </Button>
+        </div>
       </div>
     );
   }
@@ -159,19 +158,24 @@ export function ContactForm() {
         resetTrigger={resetTurnstile}
       />
 
-      <Button type="submit" variant="primary" disabled={isSubmitting}>
-        {isSubmitting ? (
-          <>
-            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            <span>Sending...</span>
-          </>
-        ) : (
-          <>
-            <Send className="h-4 w-4" aria-hidden="true" />
-            <span>Send Message</span>
-          </>
-        )}
-      </Button>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button type="submit" variant="primary" disabled={isSubmitting}>
+          {isSubmitting ? (
+            <>
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              <span>Sending...</span>
+            </>
+          ) : (
+            <>
+              <Send className="h-4 w-4" aria-hidden="true" />
+              <span>Send Message</span>
+            </>
+          )}
+        </Button>
+        <span className="text-xs text-[var(--muted)]">
+          To: <span className="font-medium text-[var(--ink)]">{SITE_CONFIG.email}</span>
+        </span>
+      </div>
     </form>
   );
 }
