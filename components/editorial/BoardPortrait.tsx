@@ -24,12 +24,20 @@ export function BoardPortrait({
   size?: "lg" | "md";
   className?: string;
 }) {
-  const [failed, setFailed] = React.useState(false);
+  const candidates = React.useMemo(() => {
+    if (!src) return [];
+    const base = src.replace(/\.(jpg|jpeg|png|webp)$/i, "");
+    const list = [src, `${base}.png`, `${base}.jpeg`, `${base}.webp`];
+    return Array.from(new Set(list));
+  }, [src]);
+
+  const [candidateIndex, setCandidateIndex] = React.useState(0);
+  const currentSrc = candidates[candidateIndex];
 
   const sizeClass =
     size === "lg" ? "h-24 w-24 sm:h-28 sm:w-28 text-2xl" : "h-20 w-20 text-lg";
 
-  if (!src || failed) {
+  if (!currentSrc) {
     return (
       <div
         aria-hidden="true"
@@ -46,9 +54,9 @@ export function BoardPortrait({
 
   return (
     <img
-      src={src}
+      src={currentSrc}
       alt={name}
-      onError={() => setFailed(true)}
+      onError={() => setCandidateIndex((i) => i + 1)}
       className={cn(
         "shrink-0 rounded-2xl border-2 border-[var(--gold)]/60 bg-[var(--surface)] object-cover object-top shadow-sm",
         sizeClass,
