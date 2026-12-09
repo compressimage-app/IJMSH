@@ -43,14 +43,24 @@ export interface BoardMember {
   name: string;
   discipline: string;
   institution: string;
+  phone?: string;
+  email?: string;
+  photo?: string;
+  lang?: "hi";
+}
+
+export interface EditorialLeader {
+  name: string;
+  role: string;
+  designation?: string;
+  location: string;
+  phone?: string;
+  photo?: string;
 }
 
 export interface EditorialBoardData {
-  editorInChief: {
-    name: string;
-    role: string;
-    location: string;
-  };
+  editorInChief: EditorialLeader;
+  editors?: EditorialLeader[];
   members: BoardMember[];
 }
 

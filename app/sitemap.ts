@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = [
     "/",
     "/about/",
+    "/charges/",
     "/issues/",
     ...ISSUE_CATALOG.map((issue) => `/issues/${issue.slug}/`),
     "/authors-index/",
