@@ -13,10 +13,18 @@ const BANK_DETAILS = [
   { label: "UPI ID", value: "dsurya786-1@okicici", copyable: true },
 ] as const;
 
+const QR_IMAGE_CANDIDATES = [
+  "/images/apc-qr.jpeg",
+  "/images/apc-qr.jpg",
+  "/images/apc-qr.png",
+  "/images/apc-qr.webp",
+] as const;
+
 export function ApcPaymentDetails() {
   const { toast } = useToast();
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
-  const [qrFailed, setQrFailed] = React.useState(false);
+  const [qrIndex, setQrIndex] = React.useState(0);
+  const currentQrSrc = QR_IMAGE_CANDIDATES[qrIndex];
 
   const handleCopy = async (label: string, value: string) => {
     try {
@@ -113,12 +121,12 @@ export function ApcPaymentDetails() {
         </div>
 
         <div className="my-6 w-full max-w-[280px] rounded-2xl border border-[var(--line)] bg-white p-4 shadow-sm">
-          {!qrFailed ? (
+          {currentQrSrc ? (
             <img
-              src="/images/apc-qr.jpg"
+              src={currentQrSrc}
               alt="UPI QR Code for Dr. Dinesh Suryawanshi (dsurya786-1@okicici)"
               className="mx-auto h-auto w-full rounded-xl object-contain"
-              onError={() => setQrFailed(true)}
+              onError={() => setQrIndex((i) => i + 1)}
             />
           ) : (
             <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cbd5e1] bg-[#f8fafc] px-4 py-10 text-[#1c2233]">
