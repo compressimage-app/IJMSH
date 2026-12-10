@@ -27,7 +27,7 @@ export function BoardPortrait({
   const candidates = React.useMemo(() => {
     if (!src) return [];
     const base = src.replace(/\.(jpg|jpeg|png|webp)$/i, "");
-    const list = [src, `${base}.png`, `${base}.jpeg`, `${base}.webp`];
+    const list = [src, `${base}.jpg`, `${base}.jpeg`, `${base}.png`, `${base}.webp`];
     return Array.from(new Set(list));
   }, [src]);
 
